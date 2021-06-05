@@ -107,6 +107,9 @@ server {
     location /static {
         alias /home/pi/.joplin-vieweb/joplinweb/staticfiles;
     }
+    location  /favicon.ico {
+        alias /home/pi/.joplin-vieweb/joplinweb/staticfiles/joplinvieweb/img/favicon.ico;
+    }
 
 }
 ```
