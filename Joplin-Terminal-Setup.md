@@ -9,4 +9,4 @@ This page explains briefly how I installed Joplin terminal (it was quite hard to
   - To get the token: `sqlite3 ~/.config/joplin/database.sqlite "select value from settings where key = 'api.token'"`: nothing...
   - To set a token: `sqlite3 ~/.config/joplin/database.sqlite "INSERT INTO settings ('key', 'value') VALUES('api.token', '1234567890987654321')"`
   - Check token by sqlite ... select.
-  - Use this token in joplin-api
+  - Use this token in settings.py
