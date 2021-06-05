@@ -24,6 +24,8 @@ Edit joplinweb/settings.py and add or modify:
 ```python
 DEBUG = False
 
+ALLOWED_HOSTS = ['my.domain.com']
+
 INSTALLED_APPS = [
     'joplin_vieweb',
    ...
@@ -58,6 +60,14 @@ If you choose `JOPLIN_LOGIN_REQUIRED=True`, then:
 python manage.py migrate
 python manage.py createsuperuser
 ```
+And add the following path in joplinweb/urls.py: 
+```python
+urlpatterns = [
+    ...
+    path('accounts/', include('django.contrib.auth.urls')),
+]
+
+```
 
 # nginx stuff
 * On you operating system, ensure you have nginx. For me: 
@@ -67,7 +77,7 @@ sudo systemctl enable nginx
 sudo systemctl start nginx
 ```
 * Configure your domain (my.domain.com for instance):
-Create `/etc/nginx/sites-available/my.domain.com` with the following content:
+Create `/etc/nginx/sites-available/my.domain.com` with the following content (change <user> according to yours):
 ```
 upstream daphne-backend {
     server localhost:8001;
@@ -94,6 +104,11 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $server_name;
     }
+    location /static/ {
+        root /home/<user>/.joplin-vieweb/joplinweb/staticfiles/;
+        autoindex off;
+    }
+
 }
 ```
 * Enable your host, disable default:
@@ -107,5 +122,14 @@ sudo systemctl reload nginx.service
 * Install certbot from letsencrypt: [https://certbot.eff.org/](https://certbot.eff.org/)
 * Launch certbot for my.domain.com: `sudo certbot --nginx`
 * Test if autorenw is ok: `sudo certbot renew --dry-run`.
+* `sudo systemctl reload nginx.service`
+
+# Run everything
+You may write systemd files so that everything is automatically launched at OS startup...  
+The daphne command line should be run in the folder containing manage.py.
+```
+joplin server start&
+daphne -p 8001 joplinweb.asgi:application&
+```
 
 
