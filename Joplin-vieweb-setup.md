@@ -134,4 +134,11 @@ joplin server start&
 daphne -p 8001 joplinweb.asgi:application&
 ```
 
+# Upgrade
+* Stop daphne
+* `sudo systemctl stop nginx.service`
+* `pip install --upgrade django-joplin-vieweb`
+* `python manage.py collectstatic`
+* `sudo systemctl start nginx.service`
+* `daphne -p 8001 joplinweb.asgi:application&`
 
