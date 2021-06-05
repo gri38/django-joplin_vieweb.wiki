@@ -104,9 +104,8 @@ server {
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Host $server_name;
     }
-    location /static/ {
-        root /home/<user>/.joplin-vieweb/joplinweb/staticfiles/;
-        autoindex off;
+    location /static {
+        alias /home/pi/.joplin-vieweb/joplinweb/staticfiles;
     }
 
 }
