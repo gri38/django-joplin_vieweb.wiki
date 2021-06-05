@@ -1,7 +1,8 @@
 This page will explain how to install joplin-vieweb with daphne and gninx and Let's encrypt for TLS.
 
+# Django stuff
 * Let's install joplin-vieweb in a python venv in ~/.joplin-vieweb:
-```
+```bash
 mkdir ~/.joplin-vieweb
 cd ~/.joplin-vieweb
 python3 -m venv venv
@@ -10,30 +11,22 @@ pip install --upgrade pip
 pip install django-joplin-vieweb
 ```
 * Let's install web server stuff:
-```
+```bash
 pip install daphne
 pip install Twisted[tls,http2]
 ```
-On you operating system, ensure you have nginx. For me: `sudo apt install nginx`
 * let's setup a django project named joplinweb
-```
+```bash
 django-admin startproject joplinweb
 cd joplinweb
 ```
 Edit joplinweb/settings.py and add or modify:
-```
+```python
 DEBUG = False
-
-ALLOWED_HOSTS = ["guillot.fr.nf", "192.168.21.8"]
 
 INSTALLED_APPS = [
     'joplin_vieweb',
    ...
-]
-
-MIDDLEWARE = [
-   ...
-    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
 
 STATIC_URL = '/static/'
@@ -46,3 +39,73 @@ JOPLIN_SERVER_PORT=41184
 JOPLIN_SERVER_TOKEN="1234567890987654321"
 JOPLIN_LOGIN_REQUIRED=True
 ```
+Edit joplinweb/urls.py and add joplin path (and the import directive):
+```python
+from django.urls import include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('joplin/', include('joplin_vieweb.urls'))
+]
+```
+* Collect statics
+```bash
+python manage.py collectstatic
+```
+* Manage user
+If you choose `JOPLIN_LOGIN_REQUIRED=True`, then:
+```bash
+python manage.py migrate
+python manage.py createsuperuser
+```
+
+# nginx stuff
+* On you operating system, ensure you have nginx. For me: 
+```bash
+sudo apt install nginx
+sudo systemctl enable nginx
+sudo systemctl start nginx
+```
+* Configure your domain (my.domain.com for instance):
+Create `/etc/nginx/sites-available/my.domain.com` with the following content:
+```
+upstream daphne-backend {
+    server localhost:8001;
+}
+
+server {
+    server_name my.domain.com; # IMPORTANT FOR AUTO CONFIG BY CERTBOT
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    location / {
+        try_files $uri @proxy_to_app;
+    }
+    location @proxy_to_app {
+        proxy_pass http://daphne-backend;
+
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        proxy_redirect off;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Host $server_name;
+    }
+}
+```
+* Enable your host, disable default:
+```bash
+sudo ln -s /etc/nginx/sites-available/my.domain.com /etc/nginx/sites-enabled/
+sudo rm /etc/nginx/sites-enabled/default
+sudo nginx -t # test configuration of nginx, useful to check our conf is OK
+sudo systemctl reload nginx.service
+```
+# Let's encypt stuff
+* Install certbot from letsencrypt: [https://certbot.eff.org/](https://certbot.eff.org/)
+* Launch certbot for my.domain.com: `sudo certbot --nginx`
+* Test if autorenw is ok: `sudo certbot renew --dry-run`.
+
+
