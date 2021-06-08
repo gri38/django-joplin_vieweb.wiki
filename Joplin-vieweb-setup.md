@@ -128,7 +128,7 @@ sudo systemctl reload nginx.service
 
 # Run everything
 You may write systemd files so that everything is automatically launched at OS startup...  
-The daphne command line should be run in the folder containing manage.py.
+The daphne command line should be run in the folder containing manage.py, in the python venv created and activated at the beginning.
 ```
 joplin server start&
 daphne -p 8001 joplinweb.asgi:application&
