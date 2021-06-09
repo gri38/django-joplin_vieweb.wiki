@@ -39,6 +39,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 JOPLIN_SERVER_URL="http://127.0.0.1"
 JOPLIN_SERVER_PORT=41184
 JOPLIN_SERVER_TOKEN="1234567890987654321"
+JOPLIN_RESSOURCES_PATH="/home/pi/.config/joplin/resources/"
 JOPLIN_LOGIN_REQUIRED=True
 ```
 Edit joplinweb/urls.py and add joplin path (and the import directive):
