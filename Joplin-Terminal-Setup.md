@@ -17,6 +17,7 @@ This will allow:
 - To synchronize automatically once a day
 - To see last synchro date on joplin-vieweb
 - To manually trig a synchro
+
 If you need a more configurable way of doing, ask.
 
 - Download [synchro script](https://raw.githubusercontent.com/gri38/django-joplin_vieweb/master/env/joplin_synch.sh)
