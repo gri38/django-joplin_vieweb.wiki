@@ -138,7 +138,7 @@ daphne -p 8001 joplinweb.asgi:application&
 ```
 
 # Upgrade
-Warning: if you upgrade from V<1.5 to V>=1.5 read [this release](todo) note to upgrade settings.py.
+Warning: if you upgrade from V<1.5 to V>=1.6 read [this release](todo) note to upgrade settings.py.
 * Stop daphne
 * `sudo systemctl stop nginx.service`
 * `pip install --upgrade django-joplin-vieweb`
