@@ -57,7 +57,7 @@ urlpatterns = [
 ```bash
 python manage.py collectstatic
 ```
-* Manage user
+* Manage user  
 If you choose `JOPLIN_LOGIN_REQUIRED=True`, then:
 ```bash
 python manage.py migrate
