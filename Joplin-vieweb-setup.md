@@ -79,7 +79,7 @@ sudo apt install nginx
 sudo systemctl enable nginx
 sudo systemctl start nginx
 ```
-* Configure your domain (my.domain.com for instance):
+* Configure your domain (my.domain.com for instance):  
 Create `/etc/nginx/sites-available/my.domain.com` with the following content (change <user> according to yours):
 ```
 upstream daphne-backend {
