@@ -146,8 +146,8 @@ Warning: if you upgrade from V<1.5 to V>=1.6 read [this release note](https://gi
       kill -9 26362
       ```
 * `sudo systemctl stop nginx.service`
-* `pip install --upgrade django-joplin-vieweb`
-* `python manage.py collectstatic`
+* `pip install --upgrade django-joplin-vieweb # run twice if django-joplin-vieweb is not downloaded`
+* `python manage.py collectstatic # answer yes`
 * `sudo systemctl start nginx.service`
 * `daphne -p 8001 joplinweb.asgi:application&`
 
