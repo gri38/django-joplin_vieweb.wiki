@@ -140,6 +140,11 @@ daphne -p 8001 joplinweb.asgi:application&
 # Upgrade
 Warning: if you upgrade from V<1.5 to V>=1.6 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/v1.6) to upgrade settings.py.
 * Stop daphne
+    * With background sync job, ctrl+C may not stop Daphne, not even killall =>
+      ```bash
+      ps -ae | grep -i daphne # return the pid, e.g.: 26362 pts/0    00:10:50 daphne
+      kill -9 26362
+      ```
 * `sudo systemctl stop nginx.service`
 * `pip install --upgrade django-joplin-vieweb`
 * `python manage.py collectstatic`
