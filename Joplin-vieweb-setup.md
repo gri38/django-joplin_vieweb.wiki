@@ -137,6 +137,23 @@ joplin server start&
 daphne -p 8001 joplinweb.asgi:application&
 ```
 
+## Run joplin-vieweb at system startup
+FYI, I did as follow, on debian based (raspberry). pi is the user used to launch the commands.  
+I use crontab @reboot to launch a script at startup. The script start a screen (`sudo apt-get install screen`) with 3 tabs:
+* One named joplin_server to set the token and start the server
+* One named bash to kill daphne when I upgrade
+* One named daphne to start python venv and daphne
+```bash
+sudo crontab -e
+```
+Add the line ` @reboot /bin/bash /home/pi/.joplin-vieweb/joplin_screen.sh`  
+Then:
+```bash
+cd .joplin-vieweb/
+wget -O joplin_screen.sh https://raw.githubusercontent.com/gri38/django-joplin_vieweb/master/env/joplin_screen.sh
+sudo reboot
+```
+
 # Upgrade
 Warning: if you upgrade from V<1.5 to V>=1.6 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/v1.6) to upgrade settings.py.
 * Stop daphne
