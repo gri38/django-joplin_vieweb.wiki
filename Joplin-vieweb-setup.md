@@ -156,7 +156,7 @@ sudo reboot
 ```
 
 # Upgrade
-<mark>**Warning**</mark>
+**Warning**
 * if you upgrade from V<1.5 to V>=1.6 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/v1.6) to upgrade 
 settings.py.
 * if you upgrade from V<1.13 to V>=1.13 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/1.13) to upgrade  
