@@ -43,6 +43,7 @@ JOPLIN_RESSOURCES_PATH="/home/pi/.config/joplin/resources/"
 JOPLIN_LOGIN_REQUIRED=True # set to True only if you require a logged user for accessing the notes
 JOPLIN_SYNC_PERIOD_S=86400 # once a day
 JOPLIN_SYNC_INFO_FILE="/home/pi/.config/joplin/joplin_vieweb_sync_info"
+JOPLIN_NOTES_HISTORY_DEPTH = 10
 ```
 Edit joplinweb/urls.py and add joplin path (and the import directive):
 ```python
@@ -155,16 +156,19 @@ sudo reboot
 ```
 
 # Upgrade
-Warning: if you upgrade from V<1.5 to V>=1.6 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/v1.6) to upgrade settings.py.
+**Warning**:
+* if you upgrade from V<1.5 to V>=1.6 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/v1.6) to upgrade 
+settings.py.
+* if you upgrade from V<1.13 to V>=1.13 read [this release note](https://github.com/gri38/django-joplin_vieweb/releases/tag/1.13) to upgrade  
+
+**Upgrade**:
 * Stop daphne
     * With background sync job, ctrl+C may not stop Daphne, not even killall =>
       ```bash
       ps -ae | grep -i daphne # return the pid, e.g.: 26362 pts/0    00:10:50 daphne
       kill -9 26362
       ```
-* `sudo systemctl stop nginx.service`
 * `pip install --upgrade django-joplin-vieweb # run twice if django-joplin-vieweb is not downloaded`
 * `python manage.py collectstatic # answer yes`
-* `sudo systemctl start nginx.service`
 * `daphne -p 8001 joplinweb.asgi:application&`
 
