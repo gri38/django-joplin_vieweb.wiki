@@ -89,6 +89,7 @@ upstream daphne-backend {
 
 server {
     server_name my.domain.com; # IMPORTANT FOR AUTO CONFIG BY CERTBOT
+    client_max_body_size 50M; # to allow up to 50M uplaod files.
     listen 80 default_server;
     listen [::]:80 default_server;
 
